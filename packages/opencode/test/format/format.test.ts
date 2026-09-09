@@ -30,6 +30,9 @@ describe("Format", () => {
           const gofmt = statuses.find((item) => item.name === "gofmt")
           expect(gofmt).toBeDefined()
           expect(gofmt!.extensions).toContain(".go")
+          const taplo = statuses.find((item) => item.name === "taplo")
+          expect(taplo).toBeDefined()
+          expect(taplo!.extensions).toEqual([".toml"])
         }),
       ),
     { config: { formatter: true } },

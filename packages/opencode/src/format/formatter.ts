@@ -402,3 +402,13 @@ export const dfmt: Info = {
     return [match, "-i", "$FILE"]
   },
 }
+
+export const taplo: Info = {
+  name: "taplo",
+  extensions: [".toml"],
+  async enabled() {
+    const match = which("taplo")
+    if (!match) return false
+    return [match, "format", "$FILE"]
+  },
+}
